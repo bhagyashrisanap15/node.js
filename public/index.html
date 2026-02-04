@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>String Operations</title>
+
+    <style>
+        .btn-container {
+            display: flex;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+       .app-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .text-input {
+            display: block;
+            margin: 20px auto;
+            width: 50%;
+            font-size: 16px;
+            padding: 10px;
+        }
+       .btn-action {
+            background-color: black;
+            color: antiquewhite;
+            border: none;
+            padding: 6px 10px;
+            font-size: 15px;
+            min-width: 100px;
+            cursor: pointer;
+            border-radius: 50px;
+        }
+        #txt-result {
+            text-align: center;
+            font-size: medium;
+        }
+    </style>
+</head>
+<body>
+
+    <h3 class="app-title">String Operations</h3>
+
+    <textarea
+        id="inputText"
+        rows="5"
+        cols="50"
+        placeholder="Enter your text here...!"
+        class="text-input"
+        onkeyup="actionCharCount()"
+    ></textarea>
+
+    <p id="txt-result">Result:</p>
+
+    <div class="btn-container">
+        <button class="btn-action" onclick="actionLowercase()">Lowercase</button>
+        <button class="btn-action" onclick="actionUppercase()">Uppercase</button>
+        <button class="btn-action" onclick="actionReverse()">Reverse String</button>
+    </div>
+
+    <div id="output"></div>
+
+    <script>
+    const textInput = document.getElementById("inputText");
+    const textResult = document.getElementById("txt-result");
+
+  function actionLowercase() {
+    textInput.value = textInput.value.toLowerCase();
+  }
+
+  function actionUppercase() {
+    textInput.value = textInput.value.toUpperCase();
+  }
+
+  function actionReverse() {
+    textInput.value = textInput.value.split("").reverse().join("");
+  }
+
+  function actionCharCount() {
+    const text = textInput.value;
+
+    const charCount = text.length;
+    const wordCount = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+
+    const lowerCaseCount = (text.match(/[a-z]/g) || []).length;
+    const upperCaseCount = (text.match(/[A-Z]/g) || []).length;
+    const specialCharCount = (text.match(/[^a-zA-Z0-9\s]/g) || []).length;
+    const lineCount = text === "" ? 0 : text.split(/\n/).length;
+
+    textResult.innerText = `
+      Characters: ${charCount} |
+      Words: ${wordCount} |
+      Lowercase: ${lowerCaseCount} |
+      Uppercase: ${upperCaseCount} |
+      Special chars: ${specialCharCount} |
+      Lines: ${lineCount}
+    `;
+  }
+</script>
+</body>
+</html>
